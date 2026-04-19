@@ -1,0 +1,50 @@
+Evaluating Pre-trained Spam Classification Models
+Under Incremental Input Conditions for Author-Side Email Feedback
+Teena Gigy Madassery  |  x25141970
+Data Mining and Machine Learning (MSCDAD_A_JAN26I)
+
+Abstract
+Email spam detection has been extensively studied from the receiver's perspective — filtering incoming messages after they have been sent. However, there is a largely unaddressed scenario: evaluating whether an email is likely to be flagged as spam from the author's perspective, before it is sent. Existing pre-trained spam classification models are trained and evaluated on complete email texts, leaving open the question of how reliably these models perform when only a partial email is available, as is the case during composition.
+
+This study does not train a new spam classification model. Instead, it evaluates the predictive behaviour of existing pre-trained models — Naive Bayes, Support Vector Machine, and a fine-tuned transformer-based classifier — when applied to incrementally presented email content. Emails from an evaluation dataset are segmented into four quartile-based input stages: 25%, 50%, 75%, and 100% of the full email text. Each model's classification output is recorded at each stage, allowing a systematic comparison of prediction stability and early-detection capability across models.
+
+The central research contribution is the evaluation framework itself: a quartile-based methodology for measuring at what point during composition a model achieves reliable spam classification. The findings are expected to reveal meaningful differences in how quickly and consistently each model converges on a correct prediction. A demonstration interface — in which users type an email and receive a live spam likelihood score — serves as the testbed for this evaluation, not as the research output itself.
+
+Research Questions
+This study addresses the following research questions:
+• RQ1: At what quartile of email content (25%, 50%, 75%, or 100%) do pre-trained spam classifiers first produce a stable and correct classification, and does this prediction stability threshold differ systematically between spam and ham emails across different model types?
+• RQ2: How do pre-trained spam classification models — probabilistic, margin-based, and transformer-based — compare in their early-detection capability under incremental input conditions, and what do these differences reveal about their suitability for author-side, real-time email feedback?
+Research Gap and Novelty
+The existing spam detection literature evaluates model performance exclusively on complete email texts. Benchmark datasets such as the Enron corpus and the SpamAssassin public corpus present full emails to classifiers, and accuracy metrics are computed on whole-document predictions. This evaluation paradigm does not reflect the author-side use case, where the system must produce a meaningful prediction from an incomplete, actively evolving text.
+
+No prior work has systematically benchmarked pre-trained spam models under a quartile-segmented evaluation framework. This study fills that gap. The novelty is not a new algorithm — it is a new evaluation methodology and a new operational context (author-side, incremental) applied to existing models. The results will inform which models are suitable for real-time, partial-text classification and at what input threshold reliable predictions emerge.
+
+Proposed Methodology
+Models Under Evaluation
+Three pre-trained models are selected to represent a range of approaches: Multinomial Naive Bayes (probabilistic baseline), SVM with TF-IDF features (margin-based), and a fine-tuned DistilBERT variant (transformer-based). These are sourced from existing implementations and are not trained as part of this work. Model cards on Hugging Face will be used to verify and document each model's training dataset, enabling explicit assessment of potential evaluation overlap.
+
+Incremental Evaluation Framework
+Each evaluation email is segmented into four quartile stages: the first 25%, 50%, 75%, and 100% of the full token sequence. Each segment is independently passed to each model and the classification label (spam/ham) and confidence score are recorded at each stage. This produces a prediction trajectory per email per model, enabling analysis of convergence behaviour and early-stage reliability.
+
+Evaluation Metrics
+• Classification accuracy at each quartile stage (25%, 50%, 75%, 100%)
+• Earliest quartile at which each model achieves stable correct classification (prediction stability threshold)
+• False positive and false negative rates at each stage, compared across model types
+Dataset
+Two datasets are used for evaluation. Emails must be sufficiently long to produce meaningful quartile segments — short, single-sentence emails are excluded as they do not provide enough content for incremental classification to be informative.
+
+• Enron-Spam (MWiechmann, Kaggle): Approximately 33,700 real corporate emails labelled as spam or ham. Provides diversity in writing style, email length, and subject matter, making it well-suited as the primary evaluation corpus for quartile-based experiments.
+• Post-2022 Dataset (under selection): A recently published labelled email corpus will be identified and included to reduce training data overlap risk. The final selection will be documented with explicit justification of publication date relative to each selected model's known or estimated training cutoff.
+Limitations: Training Data Overlap
+A legitimate concern in evaluating pre-trained models is whether the evaluation dataset overlaps with the data seen during training. Most publicly available spam classifiers are trained on a small pool of corpora — Enron, SpamAssassin, and LingSpam appear across virtually all documented model cards. Complete elimination of this overlap is not feasible given the limited diversity of publicly available spam datasets.
+
+However, this limitation does not undermine the core research contribution. No training process exposes a model to deliberately truncated, quartile-segmented inputs — the partial-input evaluation is therefore novel regardless of whether the full emails were seen during training. The research question is about prediction trajectory and convergence behaviour, not absolute accuracy on complete texts.
+
+Furthermore, all models face identical evaluation conditions — the same emails, the same quartile splits, the same metrics. Any advantage conferred by prior exposure to training data applies equally across models, preserving the validity of inter-model comparisons. This limitation will be formally stated in the limitations section of the final report, alongside justification of dataset selection by publication date.
+
+Expected Contribution
+This study produces a comparative benchmark of pre-trained spam classifiers under incremental, author-side input conditions — a scenario not previously formalised in the spam detection literature. The quartile-based evaluation framework is reusable and can be applied to future models or datasets. The demonstration interface illustrates the practical application of the findings; the primary deliverable is the comparative analysis and its conclusions.
+
+References
+[1] M. Wiechmann, "Enron Spam Dataset," Kaggle. [Online]. Available: https://www.kaggle.com/datasets/wcukierski/enron-email-dataset/data
+[2] Venky73, "Spam Mails Dataset," Kaggle. [Online]. Available: https://www.kaggle.com/datasets/venky73/spam-mails-dataset/data
